@@ -8,7 +8,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=IBM+Plex+Serif:wght@400&amp;family=EB+Garamond:ital@1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=IBM+Plex+Serif:wght@400&amp;display=swap" rel="stylesheet"/>
 <link href="images/33.png" rel="icon" type="image/png"/>
 <style>
 /* Paper-toned layout after wenlonghuang.com, 19 October 2026. */
@@ -40,8 +40,8 @@ h3 { margin:0 0 6px; font-size:17px; font-weight:600; line-height:1.45; color:#1
 .profile-photo { display:block; width:100%; max-width:240px; height:auto; margin-left:auto; border-radius:3px; }
 .profile-links { display:flex; flex-wrap:wrap; gap:4px 20px; margin:16px 0 0; }
 
-/* Motto between the introduction and News. */
-.motto { margin:0; padding:4px 20px 6px; text-align:center; font-family:'EB Garamond', Georgia, serif; font-style:italic; font-size:28px; line-height:1.3; color:#222; text-wrap:balance; }
+/* Availability note between the introduction and News. */
+.seeking { margin:4px 20px 8px; padding:16px 22px; border:1px solid #305b81; border-radius:3px; font-family:'IBM Plex Serif', Georgia, serif; font-size:18px; line-height:1.6; color:#202020; }
 
 /* Sections are separated by hairlines. */
 #research, #honors { border-top:1px solid #e3dfd6; }
@@ -94,7 +94,7 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
   #home > tbody > tr > td { display:block; width:100% !important; max-width:100% !important; padding:12px 20px !important; }
   .profile-photo { margin:0; max-width:200px; }
   .profile-links { gap:6px 18px; }
-  .motto { font-size:21px; }
+  .seeking { margin:4px 20px 8px; padding:12px 16px; font-size:16px; }
   #news .news-date { width:82px; padding-right:10px; }
   .publications, .publications > tbody { display:block; width:100%; }
   .paper-row { display:flex; flex-direction:column; padding:20px; border-top:1px solid #e3dfd6; }
@@ -151,7 +151,7 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
 </tr>
 </tbody>
 </table>
-<blockquote class="motto">Either we are out of ideas or we are cooking. Time will tell.</blockquote>
+<p class="seeking">I am actively seeking Ph.D. opportunities, as well as industry internships and full-time roles. <a href="mailto:jiabofang@outlook.com">Connect with me</a>.</p>
 <table class="section-anchor" id="news" style="width:100%;border-spacing:0px;margin:auto;">
 <tbody>
 <tr>
@@ -294,7 +294,7 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
 <a class="btn" href="https://openhelix-robot.github.io/">Project</a>
 <a class="btn" href="https://github.com/OpenHelix-robot/OpenHelix">Code</a>
 <a class="btn" href="https://openreview.net/forum?id=vT2511wojJ">Related manuscript</a></div><p class="paper-summary">OpenHelix studies how high-level multimodal models and low-level control policies should be connected in dual-system VLA architectures. It combines a survey, empirical analysis of key design choices, and an open-source model to support reproducible comparisons and further development.</p>
-</td></tr><tr class="paper-row" data-roles="lead" id="sdm-policy">
+</td></tr><tr class="paper-row" data-roles="first" id="sdm-policy">
 <td class="paper-media"><figure class="paper-figure sdm-policy">
 <div class="thumb">
 <img alt="SDM Policy architecture for one-step visuomotor policy distillation." class="paper-img" decoding="async" loading="lazy" src="images/28.svg"/>

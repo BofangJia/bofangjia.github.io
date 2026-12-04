@@ -49,9 +49,20 @@ h3 { margin:0 0 6px; font-size:17px; font-weight:600; line-height:1.45; color:#1
 #news .news-date strong { font-weight:500; }
 #news table td { vertical-align:top; }
 
+/* Publication filter by author role. The script fills the counts and hides rows outside the selected role. */
+.pub-tabs { display:flex; flex-wrap:wrap; gap:0 32px; margin:18px 0 0; border-bottom:1px solid #e3dfd6; }
+.pub-tab { display:inline-flex; align-items:center; gap:8px; margin:0 0 -1px; padding:10px 2px 12px; background:none; border:0; border-bottom:2px solid transparent; font:inherit; font-size:16px; font-weight:500; color:#666; cursor:pointer; }
+.pub-tab:hover { color:#202020; }
+.pub-tab[aria-pressed="true"] { color:#305b81; font-weight:600; border-bottom-color:#305b81; }
+.pub-tab:focus-visible { outline:2px solid #305b81; outline-offset:2px; }
+.pub-count { min-width:22px; padding:0 7px; font-size:12px; font-weight:600; line-height:20px; text-align:center; color:#666; background:#ebe6db; border-radius:6px; }
+.pub-tab[aria-pressed="true"] .pub-count { color:#305b81; background:#e2e8ee; }
+.pub-status { margin:12px 0 0; font-size:13px; color:#777; }
+
 /* Publications */
 .paper-row { scroll-margin-top:105px; }
-.paper-row + .paper-row .paper-content, .paper-row + .paper-row .paper-media { border-top:1px solid #e3dfd6; }
+.paper-row[hidden] { display:none; }
+.paper-row:not([hidden]) ~ .paper-row:not([hidden]) .paper-content, .paper-row:not([hidden]) ~ .paper-row:not([hidden]) .paper-media { border-top:1px solid #e3dfd6; }
 .paper-media { width:31%; padding:24px 28px 22px 20px; vertical-align:top; }
 .paper-content { width:69%; padding:22px 20px 22px 0; vertical-align:top; }
 .paper-figure { margin:2px 0 0; }
@@ -87,7 +98,11 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
   #news .news-date { width:82px; padding-right:10px; }
   .publications, .publications > tbody { display:block; width:100%; }
   .paper-row { display:flex; flex-direction:column; padding:20px; border-top:1px solid #e3dfd6; }
-  .paper-row + .paper-row .paper-content, .paper-row + .paper-row .paper-media { border-top:0; }
+  .paper-row:not([hidden]) ~ .paper-row:not([hidden]) .paper-content, .paper-row:not([hidden]) ~ .paper-row:not([hidden]) .paper-media { border-top:0; }
+  .pub-tabs { gap:8px 6px; border-bottom:0; }
+  .pub-tab { gap:6px; margin:0; padding:4px 10px; font-size:13.5px; border:1px solid #e3dfd6; border-radius:999px; }
+  .pub-count { min-width:20px; padding:0 6px; line-height:18px; }
+  .pub-tab[aria-pressed="true"] { border-color:#305b81; }
   .paper-media, .paper-content { display:block; width:100%; padding:0; }
   .paper-media { order:2; margin-top:16px; }
   .paper-figure { margin:0; }
@@ -172,12 +187,57 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
 <td style="padding:20px;width:100%;vertical-align:middle">
 <h2>Research</h2>
 <p>My research focuses on sample-efficient robot learning for manipulation. I study how robots can improve beyond demonstrations by learning from real-world interaction, human feedback, and world-model-generated experience. My work spans online reinforcement learning, failure recovery, vision-language-action models, and efficient visuomotor policies.</p>
+<div hidden="" id="pub-filter">
+<div aria-label="Filter publications by author role" class="pub-tabs" role="group">
+<button aria-pressed="true" class="pub-tab" data-filter="first" type="button">First Author <span class="pub-count"></span></button>
+<button aria-pressed="false" class="pub-tab" data-filter="lead" type="button">Project Leader / Co-first <span class="pub-count"></span></button>
+<button aria-pressed="false" class="pub-tab" data-filter="other" type="button">Other Papers <span class="pub-count"></span></button>
+</div>
+<p aria-live="polite" class="pub-status"></p>
+</div>
 </td>
 </tr>
 </tbody>
 </table>
 <table aria-label="Research publications" class="publications" style="width:100%;border:0px;border-spacing:0px;margin:auto;">
-<tbody><tr class="paper-row" id="worldsample">
+<tbody><tr class="paper-row" data-roles="first lead" id="sip">
+<td class="paper-media"><figure class="paper-figure sip">
+<div class="thumb">
+<img alt="SIP Figure 1: futures the world model imagined before successful actions supervise the world model, while the action expert stays frozen." class="paper-img" decoding="async" loading="lazy" src="images/41.png"/>
+</div><figcaption>Aligning imagined futures with executed actions</figcaption>
+</figure></td>
+<td class="paper-content"><p class="paper-topic">World action models · Post-training</p>
+<a href="https://arxiv.org/abs/2612.06153"><h3>Aligning Imagination to Action: Self-Imagination Post-Training for World Action Models</h3></a>
+<p class="paper-authors"><span class="me">Bofang Jia</span>†, Xinyang Song, Runxu He, Wei Xiao, Fengyin Ke, Haichao Liu, Qi Zhang, Bairan Zhang, Zhenyu Wu, Peizhi Tang, Minghui Lin, Shizhe Zhang, Jingsong Liang, Jingbo Gao, Yuquan Xue, Yudong Lin, Wanhua Li, Ziwei Wang</p><p class="paper-venue">arXiv preprint, 2026 · † Project lead</p>
+<div class="paper-links"><a class="btn" href="https://arxiv.org/pdf/2612.06153">Paper</a>
+<a class="btn" href="https://bofangjia.github.io/SIP/">Project</a>
+<a class="btn" href="https://github.com/BofangJia/SIP">Code</a>
+<a class="btn" href="https://huggingface.co/papers/2612.06153">Hugging Face</a></div><p class="paper-summary">SIP post-trains the world model of a World Action Model on the futures it imagined in its own successful rollouts. The frozen action expert has already decoded these futures into actions that completed the task, so they show the world model which imagined futures can be executed. SIP needs one binary success label per rollout and keeps the native flow-matching objective. In simulation and on real robots, it achieves high task success and generalizes across diverse perturbations.</p>
+</td></tr><tr class="paper-row" data-roles="first lead" id="loopengine">
+<td class="paper-media"><figure class="paper-figure loopengine">
+<div class="thumb">
+<img alt="LoopEngine Figure 1: a deployed policy collects rollouts, imitates its successes, learns from its failures, and is redeployed in the next round." class="paper-img" decoding="async" loading="lazy" src="images/42.webp"/>
+</div><figcaption>Improving a deployed policy from its own rollouts</figcaption>
+</figure></td>
+<td class="paper-content"><p class="paper-topic">Generalist policies · Post-training</p>
+<a href="https://arxiv.org/abs/2612.06147"><h3>LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts</h3></a>
+<p class="paper-authors"><span class="me">Bofang Jia</span>†, Runxu He, Xinyang Song, Fengyin Ke, Jingbo Gao, Qi Zhang, Wei Xiao, Zhenyu Wu, Haichao Liu, Haoqian Wang, Shizhe Zhang, Jingsong Liang, Yingqi Zheng, Peizhi Tang, Minghui Lin, Yuquan Xue, Xiaofeng Wang, Zheng Zhu, Wanhua Li, Ziwei Wang</p><p class="paper-venue">arXiv preprint, 2026 · † Project lead</p>
+<div class="paper-links"><a class="btn" href="https://arxiv.org/pdf/2612.06147">Paper</a>
+<a class="btn" href="https://bofangjia.github.io/LoopEngine/">Project</a>
+<a class="btn" href="https://github.com/BofangJia/LoopEngine">Code</a>
+<a class="btn" href="https://huggingface.co/papers/2612.06147">Hugging Face</a></div><p class="paper-summary">LoopEngine recursively post-trains a deployed generalist policy on its own successful and failed rollouts, using only binary task results. It imitates the successes, then learns from the failures by comparing each result with the other rollouts in its group and with the previous round, so it still receives feedback when all current results are identical. The updated policy is redeployed to collect the next round, and it improves single-task and multitask manipulation in simulation and in the real world.</p>
+</td></tr><tr class="paper-row" data-roles="other" id="causyncvla">
+<td class="paper-media"><figure class="paper-figure causyncvla">
+<div class="thumb">
+<img alt="CauSyncVLA Figure 1: synchronous and naive asynchronous VLA control compared with coupled perceptual-memory prediction and action correction." class="paper-img" decoding="async" loading="lazy" src="images/43.webp"/>
+</div><figcaption>Acting while perception is still running</figcaption>
+</figure></td>
+<td class="paper-content"><p class="paper-topic">Vision-language-action · Asynchronous control</p>
+<a href="https://arxiv.org/abs/2611.25667"><h3>CauSyncVLA: Causal Latent World Modeling for Asynchronous Robot Control</h3></a>
+<p class="paper-authors">Xu Pan, Chubin Zhang, Xingrui Yu, Runmin Lan, Zihao Wang, Wenkai Guo, <span class="me">Bofang Jia</span>, Bo An, Ziwei Wang</p><p class="paper-venue">arXiv preprint, 2026</p>
+<div class="paper-links"><a class="btn" href="https://arxiv.org/pdf/2611.25667">Paper</a>
+<a class="btn" href="https://xupan.top/projects/causyncvla">Project</a></div><p class="paper-summary">CauSyncVLA keeps a dual-system VLA acting while visual inference is still running. A causal latent world model predicts the current perceptual memory from delayed visual anchors and the executed state-action history, and Predictive Flow Warm-Starting corrects the unexecuted action horizon in one flow step without extra training. On LIBERO-10, it reaches 93.8% success at 5.04× inference throughput.</p>
+</td></tr><tr class="paper-row" data-roles="other" id="worldsample">
 <td class="paper-media"><figure class="paper-figure worldsample">
 <div class="thumb">
 <img alt="WorldSample Figure 1: real robot rollouts are expanded into synthetic trajectories in a closed training loop." class="paper-img" decoding="async" loading="lazy" src="images/37.png"/>
@@ -188,7 +248,7 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
 <p class="paper-authors">Yuquan Xue, Le Xu, Zeyi Liu, Zhenyu Wu, Zhengyi Gu, Xinyang Song, <span class="me">Bofang Jia</span>, Ziwei Wang</p><p class="paper-venue">arXiv preprint, 2026</p>
 <div class="paper-links"><a class="btn" href="https://arxiv.org/pdf/2607.02431">Paper</a>
 <a class="btn" href="https://xxreinsno.github.io/worldsample/">Project</a></div><p class="paper-summary">WorldSample expands real-robot rollouts into synthetic training experience with a task-adapted world model. Policy-Paced Learning selects and schedules generated data to limit value overestimation. Across five manipulation tasks, it raises average success from 56% to 82% over HIL-SERL while reducing average training steps from 56K to 23K.</p>
-</td></tr><tr class="paper-row" id="pact">
+</td></tr><tr class="paper-row" data-roles="other" id="pact">
 <td class="paper-media"><figure class="paper-figure pact">
 <div class="thumb">
 <img alt="PACT Figure 1: suboptimal actions before human intervention receive corrected value targets." class="paper-img" decoding="async" loading="lazy" src="images/38.png"/>
@@ -199,7 +259,7 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
 <p class="paper-authors">Zeyi Liu, Guangyao Liu, Yinuo Qu, Yuquan Xue, <span class="me">Bofang Jia</span>, Chunhua Yang, Weihua Gui, Keke Huang, Ziwei Wang</p><p class="paper-venue">arXiv preprint, 2026</p>
 <div class="paper-links"><a class="btn" href="https://arxiv.org/pdf/2606.03949">Paper</a>
 <a class="btn" href="https://anonymous.4open.science/r/HILRL-A1X-BC05">Code (anonymous)</a></div><p class="paper-summary">PACT uses human interventions to correct credit assignment in real-robot reinforcement learning. It identifies suboptimal trajectory segments, calibrates critic targets using intervention-derived preferences, and aligns the actor with corrective actions. Across five tasks, average success rises from 58.0% to 82.5%, while the intervention rate falls from 47.1% to 32.3% versus HIL-SERL.</p>
-</td></tr><tr class="paper-row" id="survey">
+</td></tr><tr class="paper-row" data-roles="other" id="survey">
 <td class="paper-media"><figure class="paper-figure survey">
 <div class="thumb">
 <img alt="Overview of reinforcement learning for vision-language-action models." class="paper-img" decoding="async" loading="lazy" src="images/34.png"/>
@@ -211,7 +271,7 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
 <div class="paper-links"><a class="btn" href="https://doi.org/10.36227/techrxiv.176531955.54563920/v1">Paper</a>
 <a class="btn" href="https://github.com/Denghaoyuan123/Awesome-RL-VLA/blob/main/A_Survey_on_Reinforcement_Learning_of_Vision-Language-Action_Models_for_Robotic_Manipulation.pdf">PDF</a>
 <a class="btn" href="https://github.com/Denghaoyuan123/Awesome-RL-VLA">Resources</a></div><p class="paper-summary">This survey organizes reinforcement learning for VLA models from pretraining to real-world deployment. It connects model architectures, training paradigms, deployment frameworks, and evaluation benchmarks, and examines how interaction-driven learning can improve generalization beyond imitation datasets.</p>
-</td></tr><tr class="paper-row" id="resample">
+</td></tr><tr class="paper-row" data-roles="other" id="resample">
 <td class="paper-media"><figure class="paper-figure resample">
 <div class="thumb">
 <img alt="RESample v4 Figure 1 compares failure after a deviation with successful recovery using augmented training data." class="paper-img" decoding="async" loading="lazy" src="images/39.png"/>
@@ -221,7 +281,7 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
 <a href="https://arxiv.org/abs/2510.17640"><h3>RESample: A Robust Data Augmentation Framework via Exploratory Sampling for Robotic Manipulation</h3></a>
 <p class="paper-authors">Yuquan Xue, Guanxing Lu, Zhenyu Wu, Chuanrui Zhang, <span class="me">Bofang Jia</span>, Zhengyi Gu, Ziwei Wang</p><p class="paper-venue">arXiv preprint, 2025 · Updated Aug 2026</p>
 <div class="paper-links"><a class="btn" href="https://arxiv.org/pdf/2510.17640">Paper</a></div><p class="paper-summary">RESample uses a learned coverage function to guide exploration toward underrepresented, recoverable deviations, then augments demonstrations with targeted recovery trajectories. On LIBERO and real-world manipulation tasks, it improves success by up to 12 percentage points with no more than 20% additional training samples.</p>
-</td></tr><tr class="paper-row" id="openhelix">
+</td></tr><tr class="paper-row" data-roles="other" id="openhelix">
 <td class="paper-media"><figure class="paper-figure openhelix">
 <div class="thumb">
 <img alt="OpenHelix overview of a dual-system vision-language-action architecture." class="paper-img" decoding="async" loading="lazy" src="images/30.png"/>
@@ -234,7 +294,7 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
 <a class="btn" href="https://openhelix-robot.github.io/">Project</a>
 <a class="btn" href="https://github.com/OpenHelix-robot/OpenHelix">Code</a>
 <a class="btn" href="https://openreview.net/forum?id=vT2511wojJ">Related manuscript</a></div><p class="paper-summary">OpenHelix studies how high-level multimodal models and low-level control policies should be connected in dual-system VLA architectures. It combines a survey, empirical analysis of key design choices, and an open-source model to support reproducible comparisons and further development.</p>
-</td></tr><tr class="paper-row" id="sdm-policy">
+</td></tr><tr class="paper-row" data-roles="lead" id="sdm-policy">
 <td class="paper-media"><figure class="paper-figure sdm-policy">
 <div class="thumb">
 <img alt="SDM Policy architecture for one-step visuomotor policy distillation." class="paper-img" decoding="async" loading="lazy" src="images/28.svg"/>
@@ -246,7 +306,7 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
 <div class="paper-links"><a class="btn" href="https://arxiv.org/pdf/2412.09265">Paper</a>
 <a class="btn" href="https://sdm-policy.github.io/">Project</a>
 <a class="btn" href="https://github.com/BofangJia/SDM-Policy">Code</a></div><p class="paper-summary">SDM Policy distills diffusion-based visuomotor policies into one-step generators through score and distribution matching. A dual-teacher design supports action quality during distillation, achieving a 6× inference speedup on a 57-task simulation benchmark.</p>
-</td></tr><tr class="paper-row" id="dlee">
+</td></tr><tr class="paper-row" data-roles="other" id="dlee">
 <td class="paper-media"><figure class="paper-figure dlee">
 <div class="thumb">
 <img alt="DLEE overview for Chinese document-level legal event extraction." class="paper-img" decoding="async" loading="lazy" src="images/18.png"/>
@@ -347,6 +407,32 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
       // 绑定 Scrollspy 事件并初始化
       window.addEventListener('scroll', updateNavHighlight);
       updateNavHighlight();
+
+      // --- 3. Publication filter by author role ---
+      // Each paper row lists its roles in data-roles: first, lead (project leader or co-first) or other.
+      const pubFilter = document.getElementById('pub-filter')
+      const pubStatus = pubFilter.querySelector('.pub-status')
+      const pubTabs = Array.from(pubFilter.querySelectorAll('.pub-tab'))
+      const paperRows = Array.from(document.querySelectorAll('.paper-row'))
+      const hasRole = (row, role) => row.dataset.roles.split(' ').includes(role)
+
+      function showRole(role) {
+        paperRows.forEach(row => { row.hidden = !hasRole(row, role) })
+        pubTabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.filter === role)))
+        const shown = paperRows.filter(row => !row.hidden).length
+        pubStatus.textContent = shown + ' of ' + paperRows.length + ' publications'
+      }
+
+      pubTabs.forEach(tab => {
+        tab.querySelector('.pub-count').textContent = paperRows.filter(row => hasRole(row, tab.dataset.filter)).length
+        tab.addEventListener('click', () => showRole(tab.dataset.filter))
+      })
+      pubFilter.hidden = false
+
+      // A link to one paper, such as #pact, opens the tab that contains it.
+      const linkedRow = paperRows.find(row => '#' + row.id === location.hash)
+      showRole(linkedRow ? linkedRow.dataset.roles.split(' ')[0] : 'first')
+      if (linkedRow) linkedRow.scrollIntoView()
     });
   </script>
 </body>

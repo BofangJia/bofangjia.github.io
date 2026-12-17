@@ -44,7 +44,7 @@ h3 { margin:0 0 6px; font-size:17px; font-weight:600; line-height:1.45; color:#1
 .seeking { margin:4px 20px 8px; padding:16px 22px; border:1px solid #305b81; border-radius:3px; font-family:'IBM Plex Serif', Georgia, serif; font-size:18px; line-height:1.6; color:#202020; }
 
 /* Sections are separated by hairlines. */
-#research, #honors { border-top:1px solid #e3dfd6; }
+#research, #honors, #service, #mentoring, #experience { border-top:1px solid #e3dfd6; }
 #news .news-date { width:92px; padding-right:14px; white-space:nowrap; color:#666; font-size:13px; padding-top:2px; }
 #news .news-date strong { font-weight:500; }
 #news table td { vertical-align:top; }
@@ -82,6 +82,17 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
 .paper-links a + a::before { content:"/"; display:inline-block; margin:0 7px 0 3px; color:#8b8b8b; }
 .paper-summary { margin:8px 0 0; font-size:14px; line-height:1.6; color:#555; }
 
+/* Professional Service, Mentoring and Experience, after wenlonghuang.com. */
+.service-group p, .mentoring-list p { margin:0; padding:2px 0; }
+.experience-entry { display:grid; grid-template-columns:112px minmax(0,1fr); column-gap:26px; align-items:start; padding:18px 0; border-top:1px solid #e3dfd6; }
+.experience-entry:first-child { padding-top:0; border-top:0; }
+.experience-logo-wrap { display:flex; align-items:center; justify-content:center; min-height:58px; padding:8px 12px; background:rgba(255,255,255,.45); border:1px solid #e3dfd6; border-radius:3px; }
+.experience-logo { display:block; max-width:100%; max-height:34px; width:auto; height:auto; object-fit:contain; }
+.experience-org { font-size:16px; font-weight:600; line-height:1.3; color:#111; }
+.experience-meta { float:right; margin:0 0 4px 12px; font-size:13px; font-variant-numeric:tabular-nums; color:#666; }
+.experience-role { margin-top:4px; }
+.experience-note { margin-top:3px; font-size:13px; color:#666; }
+
 @media (max-width:700px) {
   body { font-size:15px; line-height:1.65; }
   .main-wrapper { margin-top:80px; }
@@ -107,6 +118,9 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
   .paper-media { order:2; margin-top:16px; }
   .paper-figure { margin:0; }
   .paper-figure:not(.worldsample):not(.pact) .thumb { max-width:340px; margin:auto; }
+  .experience-entry { grid-template-columns:1fr; row-gap:10px; }
+  .experience-logo-wrap { width:min(220px,100%); }
+  .experience-meta { float:none; display:block; margin:4px 0 0; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
 </style></head>
@@ -332,6 +346,63 @@ figcaption { margin-top:8px; font-size:12.5px; line-height:1.5; color:#777; }
 <li style="margin-bottom: 6px;">Southwest University First-Class Scholarship (Top 3%)</li>
 <li style="margin-bottom: 6px;">Southwest University Second-Class Scholarship (Top 8%)</li>
 </ul>
+</td>
+</tr>
+</tbody>
+</table>
+<table class="section-anchor" id="service" style="width:100%;border-spacing:0px;margin:auto;">
+<tbody>
+<tr>
+<td style="padding:20px;width:100%;vertical-align:middle">
+<h2>Professional Service</h2>
+<div class="service-group">
+<p><strong>Conference Reviewer</strong>: CoRL</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table class="section-anchor" id="mentoring" style="width:100%;border-spacing:0px;margin:auto;">
+<tbody>
+<tr>
+<td style="padding:20px;width:100%;vertical-align:middle">
+<h2>Mentoring</h2>
+<div class="mentoring-list">
+<p>Xinyang Song: NTU, M.Sc. student</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table class="section-anchor" id="experience" style="width:100%;border-spacing:0px;margin:auto;">
+<tbody>
+<tr>
+<td style="padding:20px;width:100%;vertical-align:middle">
+<h2>Experience</h2>
+<div class="experience-list">
+<div class="experience-entry">
+<div class="experience-logo-wrap">
+<img alt="Nanyang Technological University logo" class="experience-logo" decoding="async" height="220" loading="lazy" src="images/ntu.png" width="613"/>
+</div>
+<div>
+<div class="experience-org"><a href="https://www.ntu.edu.sg/" rel="noopener" target="_blank">Nanyang Technological University</a></div>
+<div class="experience-meta">Aug 2025 - Present</div>
+<div class="experience-role"><strong>Master of Engineering (Research)</strong></div>
+<div class="experience-note">Advisor: <a href="https://ziweiwangthu.github.io/" rel="noopener" target="_blank">Ziwei Wang</a></div>
+</div>
+</div>
+<div class="experience-entry">
+<div class="experience-logo-wrap">
+<img alt="Westlake University logo" class="experience-logo" decoding="async" height="162" loading="lazy" src="images/westlake.png" width="522"/>
+</div>
+<div>
+<div class="experience-org"><a href="https://en.westlake.edu.cn/" rel="noopener" target="_blank">Westlake University</a></div>
+<div class="experience-meta">Jul 2024 - Mar 2025</div>
+<div class="experience-role"><strong>Visiting Student</strong></div>
+<div class="experience-note">Advisor: <a href="https://milab.westlake.edu.cn/index.html" rel="noopener" target="_blank">Donglin Wang</a></div>
+</div>
+</div>
+</div>
 </td>
 </tr>
 </tbody>
